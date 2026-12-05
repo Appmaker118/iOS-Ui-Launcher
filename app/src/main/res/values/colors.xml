@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ios_blue">#007AFF</color>
+    <color name="ios_green">#34C759</color>
+    <color name="ios_red">#FF3B30</color>
+    <color name="ios_orange">#FF9F0A</color>
+    <color name="ios_yellow">#FFCC00</color>
+    <color name="ios_purple">#AF52DE</color>
+    <color name="ios_pink">#FF2D92</color>
+    <color name="ios_teal">#30B0C7</color>
+    <color name="ios_indigo">#5856D6</color>
+    <color name="ios_white">#FFFFFFFF</color>
+    <color name="ios_black">#FF000000</color>
+    <color name="ios_label">#FFFFFFFF</color>
+    <color name="ios_secondary_label">#99FFFFFF</color>
+    <color name="ios_tertiary_label">#4DFFFFFF</color>
+    <color name="ios_quaternary_label">#2EFFFFFF</color>
+    <color name="ios_system_background">#FF000000</color>
+    <color name="ios_secondary_system_background">#FF1C1C1E</color>
+    <color name="ios_tertiary_system_background">#FF2C2C2E</color>
+    <color name="ios_separator">#1FFFFFFF</color>
+    <color name="ios_opaque_separator">#33FFFFFF</color>
+    <color name="control_active">#007AFF</color>
+    <color name="control_inactive">#8E8E93</color>
+    <color name="search_icon">#8E8E93</color>
+    <color name="folder_close_icon">#8E8E93</color>
+    <color name="notification_badge">#FF3B30</color>
+    <color name="glass_background">#1A1A1A</color>
+    <color name="glass_border">#33FFFFFF</color>
+    <color name="glass_highlight">#1AFFFFFF</color>
+    <color name="app_placeholder">#333333</color>
+</resources>

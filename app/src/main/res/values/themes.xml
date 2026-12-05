@@ -1,0 +1,15 @@
+<resources>
+    <style name="Theme.IosUiLauncher" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/ios_system_background</item>
+        <item name="android:colorBackground">@color/ios_system_background</item>
+        <item name="colorSurface">@color/ios_secondary_system_background</item>
+        <item name="colorOnSurface">@color/ios_label</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="p">shortEdges</item>
+    </style>
+</resources>
