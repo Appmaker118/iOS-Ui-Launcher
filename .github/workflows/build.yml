@@ -1,4 +1,4 @@
-name: Build APK
+﻿name: Build APK
 
 on:
   workflow_dispatch:
@@ -28,6 +28,11 @@ jobs:
         with:
           api-level: 34
           ndk-version: r26d
+
+      - name: Generate Gradle wrapper
+        run: |
+          # Use system Gradle to generate wrapper
+          gradle wrapper --gradle-version 8.5 --distribution-type bin
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
