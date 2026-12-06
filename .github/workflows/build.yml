@@ -24,18 +24,15 @@ jobs:
           java-version: '17'
           cache: 'gradle'
 
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+          wrapper-validation: false
+
       - uses: android-actions/setup-android@v4
         with:
           api-level: 34
           ndk-version: r26d
-
-      - name: Generate Gradle wrapper
-        run: |
-          # Use system Gradle to generate wrapper
-          gradle wrapper --gradle-version 8.5 --distribution-type bin
-
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
 
       - name: Build APK
         run: ./gradlew assembleDebug --no-daemon --stacktrace
