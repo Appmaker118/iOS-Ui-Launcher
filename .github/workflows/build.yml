@@ -65,20 +65,38 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Ensure Gradle wrapper JAR
+      - name: Ensure Gradle wrapper JAR (with debug)
         run: |
+          set -euo pipefail
+          echo "Checking for gradle-wrapper.jar..."
+          ls -la gradle/wrapper/ || echo "gradle/wrapper directory missing"
           if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
             echo "Downloading gradle-wrapper.jar..."
             mkdir -p gradle/wrapper
-            curl -L -o gradle/wrapper/gradle-wrapper.jar \
-              "https://github.com/gradle/gradle/raw/v8.5.0/gradle/wrapper/gradle-wrapper.jar"
+            curl -L -f -o gradle/wrapper/gradle-wrapper.jar \
+              "https://github.com/gradle/gradle/raw/v8.5.0/gradle/wrapper/gradle-wrapper.jar" \
+              || (echo "Primary URL failed, trying alternative..." && \
+                  curl -L -f -o gradle/wrapper/gradle-wrapper.jar \
+                    "https://services.gradle.org/distributions/gradle-8.5-bin.zip" \
+                    && echo "Downloaded zip, extracting..." && \
+                    cd gradle/wrapper && unzip -o ../../gradle-8.5-bin.zip "gradle-8.5/lib/gradle-wrapper.jar" -d . && \
+                    mv gradle-8.5/lib/gradle-wrapper.jar . && rm -rf gradle-8.5 && cd ../..)
           fi
 
       - name: Verify Gradle wrapper
         run: |
+          set -euo pipefail
+          echo "=== Verifying Gradle wrapper ==="
           ls -la gradle/wrapper/
           test -f gradle/wrapper/gradle-wrapper.jar || (echo "ERROR: gradle-wrapper.jar missing!" && exit 1)
-          echo "Wrapper JAR size: $(wc -c < gradle/wrapper/gradle-wrapper.jar) bytes"
+          JAR_SIZE=$(wc -c < gradle/wrapper/gradle-wrapper.jar)
+          echo "Wrapper JAR size: ${JAR_SIZE} bytes"
+          if [ "${JAR_SIZE}" -lt 50000 ]; then
+            echo "ERROR: JAR too small (${JAR_SIZE} bytes), likely corrupted"
+            exit 1
+          fi
+          # Test that the JAR can be read
+          java -cp gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --version || echo "Version check failed (expected without args)"
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
