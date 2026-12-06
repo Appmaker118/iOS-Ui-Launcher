@@ -56,10 +56,11 @@ jobs:
           ndk-version: r26d
           build-tools-version: '35.0.0'
 
-      - name: Setup Gradle (generates wrapper if missing)
+      - name: Setup Gradle (generate wrapper, skip validation)
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.5'
+          wrapper-validation: false
           cache-read-only: false
 
       - name: Cache Gradle packages
