@@ -56,15 +56,20 @@ jobs:
           ndk-version: r26d
           build-tools-version: '35.0.0'
 
-      - name: Cache Gradle packages
+      - name: Cache Gradle packages (exclude wrapper)
         uses: actions/cache@v4
         with:
           path: |
             ~/.gradle/caches
-            ~/.gradle/wrapper
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
+
+      - name: Verify Gradle wrapper
+        run: |
+          ls -la gradle/wrapper/
+          test -f gradle/wrapper/gradle-wrapper.jar || (echo "ERROR: gradle-wrapper.jar missing!" && exit 1)
+          echo "Wrapper JAR size: $(wc -c < gradle/wrapper/gradle-wrapper.jar) bytes"
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
